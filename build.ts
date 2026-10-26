@@ -4,10 +4,12 @@
 //
 //   bun run build          one-shot build
 //   bun run build --watch  rebuild on change
+//   bun run build:dev      blue icon (icons/dev/), to tell it apart from the store build
 
 import { watch } from "node:fs";
 
 const OUT = "dist";
+const ICONS = process.argv.includes("--dev") ? "icons/dev" : "icons";
 
 async function build(): Promise<void> {
   const result = await Bun.build({
@@ -38,10 +40,10 @@ async function build(): Promise<void> {
     ["options.html", "src/options.html"],
     ["credits.html", "src/credits.html"],
     ["donate.html", "src/donate.html"],
-    ["icons/icon16.png", "icons/icon16.png"],
-    ["icons/icon32.png", "icons/icon32.png"],
-    ["icons/icon48.png", "icons/icon48.png"],
-    ["icons/icon128.png", "icons/icon128.png"],
+    ["icons/icon16.png", `${ICONS}/icon16.png`],
+    ["icons/icon32.png", `${ICONS}/icon32.png`],
+    ["icons/icon48.png", `${ICONS}/icon48.png`],
+    ["icons/icon128.png", `${ICONS}/icon128.png`],
   ] as const) {
     await Bun.write(`${OUT}/${dest}`, Bun.file(src));
   }

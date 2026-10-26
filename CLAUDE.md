@@ -72,7 +72,8 @@ src/blocks.*     Standalone extension page: search/paginate/clear block log.
 src/*.test.ts    bun tests (matcher, extract, csv, pacing, i18n).
 build.ts         Bundle each entry (content, popup, blocks, collected, options,
                  background) → IIFE in dist/; copy manifest/html/css/icons.
-                 `bun run build [--watch]`.
+                 `bun run build [--watch]`; `bun run build:dev` uses the
+                 blue icons/dev/ icon, to tell it apart from the store build.
 manifest.json    MV3, perms: storage; hosts: x.com, twitter.com. Popup =
                  popup.html; options.html (open_in_tab); background service
                  worker; content.js injected at document_idle.
