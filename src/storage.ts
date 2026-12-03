@@ -114,7 +114,8 @@ const QUEUE_KEY = "blockQueue";
 const IGNORED_KEY = "ignored";
 const TIP_KEY = "tipDismissed";
 const RATE_LIMIT_KEY = "rateLimitedUntil";
-const LOG_LIMIT = 500;
+// ~110 bytes per entry → ~2 MB at the cap, well inside storage.local's 10 MB quota.
+const LOG_LIMIT = 20_000;
 
 export async function getConfig(): Promise<Config> {
   const stored = await chrome.storage.sync.get(DEFAULT_CONFIG as unknown as Record<string, unknown>);

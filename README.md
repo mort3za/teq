@@ -75,7 +75,7 @@ Edit your rules and the auto-collect toggle right in the popup. The full set liv
 
 ¹ Defaults to Persian if your browser's UI language is Persian, otherwise English.
 
-Rules sync across your Chrome profile. Your collected list and block log stay on this device (the log keeps the last 500 entries). On the Options page you can **export/import** your config as JSON — handy for backup or sharing rules.
+Rules sync across your Chrome profile. Your collected list and block log stay on this device (the log keeps the last 20,000 entries). On the Options page you can **export/import** your config as JSON — handy for backup or sharing rules.
 
 ---
 
