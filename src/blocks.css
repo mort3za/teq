@@ -369,6 +369,22 @@ select#status:focus,
   margin-bottom: 16px;
 }
 
+.backup-parts,
+.backup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 8px 0;
+}
+
+.backup-parts .check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: normal;
+  cursor: pointer;
+}
+
 /* A card, not a bare disclosure: many settings live in here, so the closed
    state must read as a section you can open. */
 .advanced {

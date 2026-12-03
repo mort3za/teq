@@ -116,6 +116,16 @@ const en: Dict = {
   "options.imported": "Imported.",
   "options.importInvalid": "Import failed: invalid JSON.",
   "options.importNoSettings": "Import failed: no recognized settings.",
+  "options.backupLabel": "Backup",
+  "options.backupConfig": "Settings and rules",
+  "options.backupDownload": "Download backup",
+  "options.backupRestore": "Restore backup",
+  "options.backupHint":
+    "One file with the parts you tick. Restore adds the ticked parts from a backup to what you have now — nothing is removed. Save the file in a synced folder (e.g. Proton Drive, Dropbox) to keep it off this device. The file holds your block history, so do not share it.",
+  "options.backupNothing": "Tick at least one part.",
+  "options.backupInvalid": "Restore failed: not a Teq backup file.",
+  "options.backupEmpty": "Restore failed: the file has none of the ticked parts.",
+  "options.backupRestored": "Restored.",
 
   // collected page
   "collected.title": "Collected accounts",
@@ -307,6 +317,16 @@ const fa: Dict = {
   "options.imported": "وارد شد.",
   "options.importInvalid": "بارگذاری ناموفق: JSON نامعتبر.",
   "options.importNoSettings": "بارگذاری ناموفق: تنظیمات شناخته‌شده‌ای یافت نشد.",
+  "options.backupLabel": "پشتیبان",
+  "options.backupConfig": "تنظیمات و قواعد",
+  "options.backupDownload": "دانلود پشتیبان",
+  "options.backupRestore": "بازگردانی پشتیبان",
+  "options.backupHint":
+    "یک فایل با بخش‌هایی که تیک می‌زنید. بازگردانی، بخش‌های تیک‌خورده را از فایل پشتیبان به داده‌های فعلی‌تان اضافه می‌کند — چیزی حذف نمی‌شود. برای نگه‌داشتن فایل بیرون از این دستگاه، آن را در یک پوشهٔ همگام‌شده (مثلاً Proton Drive یا Dropbox) ذخیره کنید. این فایل تاریخچهٔ بلاک‌های شما را دارد، پس آن را با کسی به اشتراک نگذارید.",
+  "options.backupNothing": "دست‌کم یک بخش را تیک بزنید.",
+  "options.backupInvalid": "بازگردانی ناموفق: این فایل پشتیبان تق نیست.",
+  "options.backupEmpty": "بازگردانی ناموفق: فایل هیچ‌کدام از بخش‌های تیک‌خورده را ندارد.",
+  "options.backupRestored": "بازگردانی شد.",
 
   "collected.title": "حساب‌های جمع‌آوری‌شده",
   "collected.filterByLang": "فیلتر بر اساس زبان",

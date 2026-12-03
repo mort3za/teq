@@ -75,7 +75,7 @@ Edit your rules and the auto-collect toggle right in the popup. The full set liv
 
 ¹ Defaults to Persian if your browser's UI language is Persian, otherwise English.
 
-Rules sync across your Chrome profile. Your collected list and block log stay on this device (the log keeps the last 20,000 entries). On the Options page you can **export/import** your config as JSON — handy for backup or sharing rules.
+Rules sync across your Chrome profile. Your collected list and block log stay on this device (the log keeps the last 20,000 entries). On the Options page you can **export/import** your config as JSON — handy for backup or sharing rules. For a full backup, tick the parts you want (settings, collected, blocked, ignored) and use **Download backup**; **Restore backup** adds them back without removing anything. Save the file in a synced folder (Proton Drive, Dropbox, …) to keep a copy off this device.
 
 ---
 
@@ -83,7 +83,7 @@ Rules sync across your Chrome profile. Your collected list and block log stay on
 
 - **Popup** — edit rules, toggle auto-collect, see the collected count and live run progress, open Review.
 - **Review** — the full-page block screen, injected into X: language filter, select/deselect, an ℹ button that opens the tweet an account was collected from, and **Block selected**.
-- **Options** — every setting, plus config export/import.
+- **Options** — every setting, plus config export/import and full backup/restore.
 - **Collected** — search, page through, or clear your collected list.
 - **Blocks** — search, page through, or clear your block log.
 

@@ -1,8 +1,18 @@
 // Options page: edit the match rules, auto-collect toggle, and block pacing.
 // Saved to synced config and read live by the content script. Config can also
-// be exported/imported as JSON for backup or sharing.
+// be exported/imported as JSON for sharing, and a full backup (the parts the
+// user ticks) downloaded/restored.
 
-import { getConfig, setConfig, DEFAULT_CONFIG, type Config } from "./storage.ts";
+import {
+  getConfig,
+  setConfig,
+  getCollected,
+  getLog,
+  getIgnored,
+  setLists,
+  DEFAULT_CONFIG,
+} from "./storage.ts";
+import { configPatch, makeBackup, mergeLists, parseBackup, type Part } from "./backup.ts";
 import { parseWords } from "./matcher.ts";
 import { watchNavCount } from "./nav.ts";
 import { applyI18n, setLang, t, type Lang } from "./i18n.ts";
@@ -25,6 +35,8 @@ const status = $<HTMLElement>("status");
 const exportBtn = $<HTMLButtonElement>("export");
 const importBtn = $<HTMLButtonElement>("import");
 const resetAdvancedBtn = $<HTMLButtonElement>("resetAdvanced");
+const backupDownloadBtn = $<HTMLButtonElement>("backupDownload");
+const backupRestoreBtn = $<HTMLButtonElement>("backupRestore");
 
 function note(msg: string): void {
   status.textContent = msg;
@@ -121,82 +133,109 @@ resetAdvancedBtn.addEventListener("click", async () => {
   await save();
 });
 
-exportBtn.addEventListener("click", async () => {
-  const cfg = await getConfig();
-  const blob = new Blob([JSON.stringify(cfg, null, 2)], {
+function downloadJson(filename: string, data: unknown): void {
+  const blob = new Blob([JSON.stringify(data, null, 2)], {
     type: "application/json",
   });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = "teq-config.json";
+  a.download = filename;
   a.click();
   URL.revokeObjectURL(url);
+}
+
+/** Prompt for a JSON file and resolve with its text (null if cancelled). */
+function pickJson(): Promise<string | null> {
+  return new Promise((resolve) => {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = ".json,application/json";
+    input.addEventListener("change", async () => {
+      const file = input.files?.[0];
+      resolve(file ? await file.text() : null);
+    });
+    input.click();
+  });
+}
+
+exportBtn.addEventListener("click", async () => {
+  downloadJson("teq-config.json", await getConfig());
 });
 
-importBtn.addEventListener("click", () => {
-  const input = document.createElement("input");
-  input.type = "file";
-  input.accept = ".json,application/json";
-  input.addEventListener("change", async () => {
-    const file = input.files?.[0];
-    if (!file) return;
-    let data: Partial<Config>;
-    try {
-      data = JSON.parse(await file.text());
-    } catch {
-      note(t("options.importInvalid"));
-      return;
-    }
+importBtn.addEventListener("click", async () => {
+  const text = await pickJson();
+  if (text == null) return;
+  let data: unknown;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    note(t("options.importInvalid"));
+    return;
+  }
 
-    const patch: Partial<Config> = {};
-    if (Array.isArray(data.words)) {
-      patch.words = data.words.map(String);
-    }
-    if (Array.isArray(data.tweetWords)) {
-      patch.tweetWords = data.tweetWords.map(String);
-    }
-    if (typeof data.autoCollect === "boolean") {
-      patch.autoCollect = data.autoCollect;
-    }
-    if (typeof data.persianNormalize === "boolean") {
-      patch.persianNormalize = data.persianNormalize;
-    }
-    if (typeof data.matchHandle === "boolean") {
-      patch.matchHandle = data.matchHandle;
-    }
-    if (typeof data.autoScroll === "boolean") {
-      patch.autoScroll = data.autoScroll;
-    }
-    if (data.lang === "en" || data.lang === "fa") {
-      patch.lang = data.lang;
-    }
-    if (Number.isFinite(data.scanSeconds)) {
-      patch.scanSeconds = Math.max(1, Math.round(data.scanSeconds as number));
-    }
-    if (Number.isFinite(data.pacingSeconds)) {
-      patch.pacingSeconds = Math.max(1, Math.round(data.pacingSeconds as number));
-    }
-    if (Number.isFinite(data.maxPerHour)) {
-      patch.maxPerHour = Math.max(0, Math.round(data.maxPerHour as number));
-    }
-    if (Number.isFinite(data.maxPerDay)) {
-      patch.maxPerDay = Math.max(0, Math.round(data.maxPerDay as number));
-    }
-    if (Number.isFinite(data.scrollMaxFound)) {
-      patch.scrollMaxFound = Math.max(0, Math.round(data.scrollMaxFound as number));
-    }
+  const patch = configPatch(data);
+  if (!Object.keys(patch).length) {
+    note(t("options.importNoSettings"));
+    return;
+  }
 
-    if (!Object.keys(patch).length) {
-      note(t("options.importNoSettings"));
-      return;
-    }
+  await setConfig(patch);
+  await load();
+  note(t("options.imported"));
+});
 
-    await setConfig(patch);
-    await load();
-    note(t("options.imported"));
+/** The backup parts the user ticked. */
+function tickedParts(): Set<Part> {
+  const boxes = document.querySelectorAll<HTMLInputElement>('input[name="backupPart"]:checked');
+  return new Set([...boxes].map((b) => b.value as Part));
+}
+
+backupDownloadBtn.addEventListener("click", async () => {
+  const parts = tickedParts();
+  if (!parts.size) {
+    note(t("options.backupNothing"));
+    return;
+  }
+  const backup = makeBackup({
+    config: parts.has("config") ? await getConfig() : undefined,
+    collected: parts.has("collected") ? await getCollected() : undefined,
+    blockLog: parts.has("blockLog") ? await getLog() : undefined,
+    ignored: parts.has("ignored") ? await getIgnored() : undefined,
   });
-  input.click();
+  downloadJson(`teq-backup-${backup.exportedAt.slice(0, 10)}.json`, backup);
+});
+
+backupRestoreBtn.addEventListener("click", async () => {
+  const parts = tickedParts();
+  if (!parts.size) {
+    note(t("options.backupNothing"));
+    return;
+  }
+  const text = await pickJson();
+  if (text == null) return;
+  const backup = parseBackup(text);
+  if (!backup) {
+    note(t("options.backupInvalid"));
+    return;
+  }
+
+  const config = parts.has("config") && backup.config ? backup.config : undefined;
+  const incoming = {
+    collected: parts.has("collected") ? backup.collected : undefined,
+    blockLog: parts.has("blockLog") ? backup.blockLog : undefined,
+    ignored: parts.has("ignored") ? backup.ignored : undefined,
+  };
+  if (!config && !incoming.collected && !incoming.blockLog && !incoming.ignored) {
+    note(t("options.backupEmpty"));
+    return;
+  }
+
+  if (config) await setConfig(config);
+  const current = { collected: await getCollected(), blockLog: await getLog(), ignored: await getIgnored() };
+  await setLists(mergeLists(current, incoming));
+  await load();
+  note(t("options.backupRestored"));
 });
 
 void load();

@@ -58,6 +58,9 @@ src/i18n.ts      Translation strings + t()/setLang() helpers. Unit-tested.
 src/lang.ts      BCP-47 code → language name helpers for the language filters
                  (lang comes from X's `lang` attr on the matched tweet).
 src/csv.ts       Tiny RFC-4180 CSV (de)serializer (no DOM/chrome) — unit-testable.
+src/backup.ts    Full backup file (no DOM/chrome) — unit-testable. The user ticks
+                 which parts go in (config, collected, block log, ignored);
+                 restore merges the ticked parts into current data, never removes.
 src/nav.ts       Keeps the sidebar "(N)" count badges in sync; shared by pages.
 src/background.ts Service worker: paints a status dot onto the toolbar icon
                  (green blocking / yellow paused / blue queued). Kept alive
@@ -69,7 +72,7 @@ src/popup.*      Toolbar popup: edit rules, Collect matches, open review, links
 src/options.*    Full options page (open_in_tab): rules + settings editor.
 src/collected.*  Standalone extension page: search/paginate/clear collected list.
 src/blocks.*     Standalone extension page: search/paginate/clear block log.
-src/*.test.ts    bun tests (matcher, extract, csv, pacing, i18n).
+src/*.test.ts    bun tests (matcher, extract, csv, pacing, i18n, backup).
 build.ts         Bundle each entry (content, popup, blocks, collected, options,
                  background) → IIFE in dist/; copy manifest/html/css/icons.
                  `bun run build [--watch]`; `bun run build:dev` uses the

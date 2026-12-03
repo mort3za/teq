@@ -109,6 +109,21 @@
           </p>
         </div>
 
+        <div class="field">
+          <label data-i18n="options.backupLabel">Backup</label>
+          <div class="backup-parts">
+            <label class="check"><input type="checkbox" name="backupPart" value="config" checked /> <span data-i18n="options.backupConfig">Settings and rules</span></label>
+            <label class="check"><input type="checkbox" name="backupPart" value="collected" checked /> <span data-i18n="nav.collected">Collected</span></label>
+            <label class="check"><input type="checkbox" name="backupPart" value="blockLog" checked /> <span data-i18n="nav.blocked">Blocked</span></label>
+            <label class="check"><input type="checkbox" name="backupPart" value="ignored" checked /> <span data-i18n="nav.ignored">Ignored</span></label>
+          </div>
+          <div class="backup-actions">
+            <button id="backupDownload" type="button" class="action"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg><span data-i18n="options.backupDownload">Download backup</span></button>
+            <button id="backupRestore" type="button" class="action"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg><span data-i18n="options.backupRestore">Restore backup</span></button>
+          </div>
+          <p class="hint" data-i18n="options.backupHint">One file with the parts you tick. Restore adds the ticked parts from a backup to what you have now — nothing is removed. Save the file in a synced folder (e.g. Proton Drive, Dropbox) to keep it off this device. The file holds your block history, so do not share it.</p>
+        </div>
+
         <details class="advanced">
           <summary>
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></svg>

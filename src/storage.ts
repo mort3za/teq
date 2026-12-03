@@ -142,6 +142,20 @@ export async function clearLog(): Promise<void> {
   await chrome.storage.local.set({ [LOG_KEY]: [] });
 }
 
+/** Replace whole lists at once (a backup restore). Lists not given are left
+ * as they are; the block log is cut to LOG_LIMIT. */
+export async function setLists(lists: {
+  collected?: CollectedUser[];
+  blockLog?: LogEntry[];
+  ignored?: IgnoredUser[];
+}): Promise<void> {
+  const patch: Record<string, unknown> = {};
+  if (lists.collected) patch[COLLECTED_KEY] = lists.collected;
+  if (lists.blockLog) patch[LOG_KEY] = lists.blockLog.slice(0, LOG_LIMIT);
+  if (lists.ignored) patch[IGNORED_KEY] = lists.ignored;
+  await chrome.storage.local.set(patch);
+}
+
 export async function getCollected(): Promise<CollectedUser[]> {
   const { [COLLECTED_KEY]: c } = await chrome.storage.local.get(COLLECTED_KEY);
   return (c as CollectedUser[] | undefined) ?? [];
