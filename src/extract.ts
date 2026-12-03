@@ -54,8 +54,7 @@ export function userCells(root: ParentNode): Element[] {
 }
 
 /**
- * Extract { handle, name } from a cell given by userCells(). In a UserCell the
- * bio and "Follow" button come after the @handle, so the name slice holds.
+ * Extract { handle, name } from a cell given by userCells().
  */
 export function extractUser(el: Element): { handle: string; name: string } | null {
   let handle = "";
@@ -68,6 +67,17 @@ export function extractUser(el: Element): { handle: string; name: string } | nul
     }
   }
   if (!handle) return null;
+
+  // A UserCell can show a social-context line ("X follows", "X and 2 others
+  // follow") above the name, so the "before @handle" slice below would pull it
+  // in. Read the name from its own profile link: the first one that is not the
+  // aria-hidden avatar link.
+  if (el.matches('[data-testid="UserCell"]')) {
+    const link = [...el.querySelectorAll(`a[href="/${handle}"]`)].find(
+      (a) => a.getAttribute("aria-hidden") !== "true",
+    );
+    if (link) return { handle, name: richText(link).trim() };
+  }
 
   // The container text is roughly "Display Name@handle·time"; the display name
   // is everything before the "@handle" token (emoji restored by richText).

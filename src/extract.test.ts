@@ -210,3 +210,15 @@ test("a UserCell that holds a User-Name container is scanned once", () => {
   expect(cells.map((el) => el.getAttribute("data-testid"))).toEqual(["User-Name", "User-Name"]);
   expect(cells.map((el) => extractUser(el)!.handle)).toEqual(["jane_doe", "tweeter"]);
 });
+
+test("a UserCell's social-context line does not leak into the name", () => {
+  // "Who to follow" / connect_people rows put "X follows" above the name, in
+  // the same UserCell. Its emoji must not make the row's user match.
+  document.body.innerHTML = buildUserCell("ali_a", "<span>Ali A</span>", "").replace(
+    '<div data-testid="UserAvatar',
+    '<div dir="ltr"><span><span>Elham_y</span><img alt="🎒" src="https://abs.twimg.com/emoji/v2/svg/1f392.svg" /><span> follows</span></span></div><div data-testid="UserAvatar',
+  );
+  const user = extractUser(userCells(document)[0]!)!;
+  expect(user).toEqual({ handle: "ali_a", name: "Ali A" });
+  expect(matchReason(user.name, { words: ["🎒"] })).toBeNull();
+});
