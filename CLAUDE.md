@@ -82,8 +82,8 @@ manifest.json    MV3, perms: storage; hosts: x.com, twitter.com. Popup =
 Flow: popup → `chrome.tabs.sendMessage` → content.ts collects/opens review →
 review overlay enqueues handles → content.ts drains them one at a time through
 blocker.ts → storage `local` updates → popup/collected/blocks pages re-render via
-`chrome.storage.onChanged`. `dist/` is committed (prebuilt, installable without
-tooling) — rebuild after editing `src/`.
+`chrome.storage.onChanged`. `dist/` is gitignored (build output, not committed) —
+rebuild after editing `src/` to load the change.
 
 ## Testing
 
