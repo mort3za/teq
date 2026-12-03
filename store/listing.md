@@ -69,6 +69,7 @@ Teq finds X (Twitter) accounts whose display name, @username or tweet text match
 | Permission                  | Justification                                                                                                                                  |
 | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | `storage`                   | Keeps the user's rules and settings, the collected list, the ignored list and the block log in the browser.                                   |
+| `webRequest`                | The background worker reads only the HTTP status code and the `x-rate-limit-reset` header of responses from `x.com/i/api/` and `twitter.com/i/api/`. When X answers 429 (too many requests), Teq pauses its automatic actions (auto-scroll and blocking) until X's limit time ends. It does not read, change or block request or response bodies, and it does not watch any other site. |
 | Host `x.com`, `twitter.com` | The content script reads the accounts on the page to find matches, shows the review screen, and sends the block requests that the user starts. |
 
 ### Remote code
