@@ -46,6 +46,15 @@
           </p>
         </aside>
 
+        <section class="card">
+          <div class="card-head">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="6"/><circle cx="16" cy="12" r="2"/></svg>
+            <span class="card-text">
+              <h2 class="card-title" data-i18n="options.general">General</h2>
+              <span class="card-hint" data-i18n="options.generalHint">Language and auto-collect</span>
+            </span>
+          </div>
+          <div class="card-body">
         <div class="field">
           <label for="lang" data-i18n="options.language">Language</label>
           <select id="lang">
@@ -69,6 +78,18 @@
           </p>
         </div>
 
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+            <span class="card-text">
+              <h2 class="card-title" data-i18n="options.rules">Match rules</h2>
+              <span class="card-hint" data-i18n="options.rulesHint">What gets collected</span>
+            </span>
+          </div>
+          <div class="card-body">
         <div class="field">
           <label for="words" data-i18n="common.wordsLabel">Words / emoji to match (one per line)</label>
           <textarea id="words" rows="8" placeholder="crypto&#10;airdrop&#10;🚀"></textarea>
@@ -109,8 +130,19 @@
           </p>
         </div>
 
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>
+            <span class="card-text">
+              <h2 class="card-title" data-i18n="options.backupLabel">Backup</h2>
+              <span class="card-hint" data-i18n="options.backupSub">Save or restore your data</span>
+            </span>
+          </div>
+          <div class="card-body">
         <div class="field">
-          <label data-i18n="options.backupLabel">Backup</label>
           <div class="backup-parts">
             <label class="check"><input type="checkbox" name="backupPart" value="config" checked /> <span data-i18n="options.backupConfig">Settings and rules</span></label>
             <label class="check"><input type="checkbox" name="backupPart" value="collected" checked /> <span data-i18n="nav.collected">Collected</span></label>
@@ -123,6 +155,8 @@
           </div>
           <p class="hint" data-i18n="options.backupHint">One file with the parts you tick. Restore adds the ticked parts from a backup to what you have now — nothing is removed. Save the file in a synced folder (e.g. Proton Drive, Dropbox) to keep it off this device. The file holds your block history, so do not share it.</p>
         </div>
+          </div>
+        </section>
 
         <details class="advanced">
           <summary>
